@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-73LEW05GGH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-73LEW05GGH', { content_group: 'hrdk-incheon' });
+</script>
+<script>
+  // 버튼 클릭 이벤트: 교육 신청 / 상세보기
+  (function(){
+    var COURSE = (location.pathname.match(/courses\/([\w-]+)\.html/) || [])[1] || 'main';
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.href || '', name = null, p = {course: COURSE, link_text: (a.textContent || '').trim().slice(0, 40), link_url: href};
+      if (a.hasAttribute('data-apply') || /forms\.gle\/|docs\.google\.com\/forms\//.test(href)) name = 'apply_inquiry';
+      else if (/courses\/[\w-]+\.html/.test(href) && COURSE === 'main') { name = 'view_course'; p.course = href.match(/courses\/([\w-]+)\.html/)[1]; }
+      if (!name) return;
+      p.button_position = a.closest('.bar') ? 'bottom_bar' : 'body';
+      gtag('event', name, p);
+    }, true);
+  })();
+</script>
+
+<title>AX 실무 교육 | 한국산업인력공단 인천지사 × 헬로월드랩스</title>
+<meta name="description" content="한국산업인력공단 인천지사와 헬로월드랩스가 함께하는 재직자 AI 실무 교육. 업무에 바로 쓰는 Claude Cowork 입문 교육, 2026년 12월 22일(화) 인천기업경영지원센터.">
+<meta property="og:title" content="AX 실무 교육 | 한국산업인력공단 인천지사 × 헬로월드랩스">
+<meta property="og:description" content="업무에 바로 쓰는 Claude Cowork 입문 교육 · 2026년 12월 22일(화) 13:30~17:30 · 인천기업경영지원센터">
+<meta property="og:image" content="assets/thumbs/claude-cowork.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/config.js"></script>
+<style>
+/* 서브 비주얼 */
+.sv{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--navy-2) 0%,var(--navy) 45%,var(--blue) 100%)}
+.sv:before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,156,255,.55),transparent)}
+.sv:after{content:"";position:absolute;left:-80px;bottom:-200px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,195,0,.18),transparent)}
+.sv .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:64px;text-align:center}
+.sv .k{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600;letter-spacing:.04em}
+.sv h1{margin-top:16px;font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.03em}
+.sv p{margin:10px auto 0;max-width:760px;font-size:clamp(15px,1.8vw,18px);font-weight:500;color:#DCE4FF}
+
+/* 인트로 */
+.intro{position:relative;overflow:hidden;margin-top:48px;border:1px solid var(--line);border-radius:16px;padding:44px 32px 36px;text-align:center;background:#fff}
+.intro:before{content:"";position:absolute;left:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,#DCE3FF,transparent)}
+.intro:after{content:"";position:absolute;right:-80px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,#FFF1C2,transparent)}
+.intro>*{position:relative;z-index:1}
+.pill{display:inline-block;padding:5px 16px;border-radius:999px;background:var(--tint);color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.04em}
+.intro h2{margin-top:18px;font-size:clamp(22px,3vw,31px);font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--navy)}
+.intro h2 em{font-style:normal;color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px auto 0;max-width:920px}
+.fact{background:linear-gradient(135deg,#EEF1FF,#E6F4FF);border-radius:12px;padding:18px 16px}
+.fact small{display:block;font-size:13px;color:var(--sub)}
+.fact strong{display:block;margin-top:2px;font-size:19px;color:var(--navy);font-weight:800}
+.fact span{display:block;font-size:13.5px;color:var(--text)}
+.fact.hl{background:var(--yellow)}
+.fact.hl small,.fact.hl span{color:var(--navy)}
+
+/* 과정 카드 (가로형) */
+.sec{padding:0 0 80px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.card:hover{border-color:#C3CCFB;box-shadow:0 14px 34px rgba(10,46,245,.10)}
+.thumb{display:flex;align-items:center;overflow:hidden;background:#EEF4FF}
+.thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.03)}
+.body{display:flex;flex-direction:column;padding:28px 30px 28px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:4px;border:1px solid var(--line);color:var(--text)}
+.tag.d{border-color:var(--blue);background:var(--blue);color:#fff}
+.tag.y{border-color:var(--yellow);background:var(--yellow);color:var(--navy)}
+.cat{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--blue)}
+.card h3{margin-top:4px;font-size:24px;line-height:1.4;color:var(--navy);font-weight:800;letter-spacing:-.03em}
+.desc{margin-top:10px;font-size:15px;color:var(--text)}
+.meta{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line2);display:grid;gap:6px;font-size:14.5px;color:var(--text)}
+.meta b{display:inline-block;min-width:64px;font-weight:700;color:var(--navy)}
+.cta-row{margin-top:auto;padding-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.cta-row .btn{flex:1;min-width:150px;min-height:48px;font-size:15px}
+
+/* 안내 */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box .addr{margin-top:2px;font-size:13.5px;color:var(--sub)}
+.box .map{display:inline-flex;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--blue)}
+.box .tel{display:block;margin-top:4px;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.01em}
+.box .apply-btn{margin-top:16px;width:100%}
+
+@media (max-width:900px){.card{grid-template-columns:1fr}.thumb{aspect-ratio:16/9}}
+@media (max-width:820px){.info{grid-template-columns:1fr}}
+@media (max-width:640px){.intro{padding:32px 18px 24px}.facts{grid-template-columns:1fr}.body{padding:22px 20px}.card h3{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="한국산업인력공단 인천지사 AX 실무 교육 홈">
+      <img class="hrdk" src="assets/logos/hrdk.png" alt="한국산업인력공단" width="471" height="200">
+      <span class="co">with <b>헬로월드랩스</b><small>AX 전문 기업</small></span>
+    </a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a class="on" href="#courses">교육 과정</a>
+      <a href="#guide">수강 안내</a>
+      <a class="cta" href="courses/claude-cowork.html#apply" data-apply>교육 신청</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sv">
+  <div class="wrap">
+    <span class="k">HRDK INCHEON × HELLOWORLD LABS</span>
+    <h1>재직자 AX 실무 교육</h1>
+    <p>한국산업인력공단 인천지사가 AX 전문 기업 헬로월드랩스와 함께 운영하는 재직자 AI 실무 교육입니다.</p>
+  </div>
+</section>
+
+<main class="sec" id="courses">
+  <div class="wrap">
+
+    <div class="intro">
+      <span class="pill">AX EDUCATION 2026</span>
+      <h2>PC 폴더 속 자료를 Claude에게 맡기고<br><em>엑셀·워드·PPT 파일로 받는 방법을 배웁니다.</em></h2>
+      <div class="facts">
+        <div class="fact"><small>교육 일정</small><strong>2026년 12월 22일(화)</strong><span>13:30 ~ 17:30 (4시간) · 오프라인</span></div>
+        <div class="fact"><small>교육 장소</small><strong>인천기업경영지원센터</strong><span>미추홀타워 본관 3층 다목적실</span></div>
+        <div class="fact hl"><small>수강 혜택</small><strong>Claude 유료 계정 1개월</strong><span>+ 교육 수료증 발급</span></div>
+      </div>
+    </div>
+
+    <h2 class="h-bar">교육 과정 <sup>1</sup></h2>
+    <article class="card">
+      <a class="thumb" href="courses/claude-cowork.html"><img src="assets/thumbs/claude-cowork.webp" alt="Claude Cowork 활용 업무 생산성 향상" width="960" height="540"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">오프라인</span><span class="tag">입문</span><span class="tag">4시간</span><span class="tag d">12월 22일(화)</span></div>
+        <p class="cat">우선지원대상기업 재직자를 위한 AI 실무 교육</p>
+        <h3><a href="courses/claude-cowork.html">업무에 바로 쓰는 Claude Cowork 입문 교육</a></h3>
+        <p class="desc">보고서·회의록·메일 작성부터 여러 엑셀 파일 합치기까지, 반복 업무를 Claude에게 맡기는 방법을 직접 실습합니다. AI를 처음 쓰는 분도 참여할 수 있습니다.</p>
+        <ul class="meta">
+          <li><b>일시</b>2026년 12월 22일(화) 13:30 ~ 17:30</li>
+          <li><b>장소</b>인천기업경영지원센터 다목적실</li>
+          <li><b>대상</b>우선지원대상기업 재직자</li>
+          <li><b>혜택</b>Claude 유료 계정 1개월 · 수료증</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn line" href="courses/claude-cowork.html">상세보기 →</a>
+          <a class="btn" href="courses/claude-cowork.html#apply" data-apply>교육 신청하기</a>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="h-bar" id="guide">수강 안내</h2>
+    <div class="info">
+      <div class="box">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>교육 운영</h4>
+        <ul>
+          <li>2026년 12월 22일(화) 13:30 ~ 17:30 (4시간), 오프라인 진행</li>
+          <li>대상: 우선지원대상기업 재직자</li>
+          <li>모집 인원: 추후 공지</li>
+          <li>교육 당일 <span class="badge">개인 노트북 지참</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>교육 장소</h4>
+        <p><b style="color:var(--navy)">인천기업경영지원센터 다목적실</b></p>
+        <p class="addr">인천시 연수구 갯벌로 12 미추홀타워 본관 3층</p>
+        <a class="map" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EA%B0%AF%EB%B2%8C%EB%A1%9C%2012" target="_blank" rel="noopener">네이버 지도에서 보기 →</a>
+      </div>
+      <div class="box">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>신청 방법</h4>
+        <ul>
+          <li>온라인 접수 (구글폼)</li>
+          <li>과정 상세페이지에서 신청할 수 있습니다</li>
+        </ul>
+        <a class="btn apply-btn" href="courses/claude-cowork.html#apply" data-apply>교육 신청하기</a>
+      </div>
+      <div class="box">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>교육 접수 문의</h4>
+        <p>접수·일정 관련 문의는 아래 번호로 연락해 주세요.</p>
+        <a class="tel" href="tel:031-820-8612">031-820-8612</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logos">
+      <img src="assets/logos/moel.png" alt="고용노동부" width="537" height="160">
+      <i></i>
+      <img class="l-hrdk" src="assets/logos/hrdk.png" alt="한국산업인력공단" width="471" height="200">
+      <i></i>
+      <img class="l-hwl" src="assets/logos/hwl.png" alt="헬로월드랩스" width="1839" height="120">
+    </div>
+    <p class="copy"><strong>한국산업인력공단 인천지사</strong> 재직자 AX 실무 교육 · 교육 운영 <strong>헬로월드랩스</strong></p>
+  </div>
+</footer>
+</body>
+</html>
