@@ -5,7 +5,7 @@
    비워 두면 신청 버튼이 상세페이지의 신청 안내 칸으로 이동하고,
    그 칸에 "신청 폼 준비 중" 안내가 나옵니다.
    ───────────────────────────────────────────────────────────── */
-window.APPLY_FORM_URL = "";
+window.APPLY_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdxjcC7nGKuwFtdD9ZNc6aIdkkQOBDwVCvuGcOjJckqrYPQPg/viewform";
 
 /* 아래는 수정하지 않아도 됩니다 */
 (function () {
