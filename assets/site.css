@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.6;word-break:keep-all;letter-spacing:-.01em}
+body{margin:0;min-width:280px;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.6;word-break:keep-all;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
@@ -51,7 +51,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 /* 푸터 */
 footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--sub);font-size:13px;padding:32px 0 40px}
 footer .logos{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
-footer .logos img{height:34px;width:auto}
+footer .logos img{height:34px;width:auto;max-width:100%}
 footer .logos .l-hrdk{height:40px}
 footer .logos .l-hwl{height:17px}
 footer .logos i{width:1px;height:26px;background:#CBD2E0}
@@ -68,4 +68,13 @@ footer strong{color:var(--ink);font-weight:700}
   footer .logos{gap:22px}footer .logos i{display:none}
 }
 @media (max-width:420px){.co{display:none}}
+@media (max-width:400px){
+  .wrap{padding:0 14px}
+  .h-bar{font-size:20px;margin:44px 0 14px}
+  .box{padding:18px 18px}
+  .btn{min-height:48px;padding:0 20px;font-size:15px}
+  footer .logos img{height:28px}footer .logos .l-hrdk{height:34px}footer .logos .l-hwl{height:13px}
+}
+/* 가로로 눕힌 휴대폰(높이가 낮은 화면): 헤더를 고정하지 않음 */
+@media (max-height:500px) and (orientation:landscape){.hd{position:static}html{scroll-padding-top:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
