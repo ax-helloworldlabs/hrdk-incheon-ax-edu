@@ -143,6 +143,7 @@ section{padding:80px 0}
 
 /* 하단 고정 바 */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(21,44,115,.97);backdrop-filter:blur(8px);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{transition:transform .28s ease,visibility .28s}.bar.off{transform:translateY(110%);visibility:hidden}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 .bar .t{font-size:15px;font-weight:700;line-height:1.35;min-width:0}
 .bar .t small{display:block;font-size:13px;font-weight:500;color:#C9D4F5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -180,7 +181,7 @@ section{padding:80px 0}
 @media (max-width:400px){
   section{padding:48px 0}
   .eyebrow{font-size:14px}
-  .hero .desc br{display:none}
+  .hero .desc b{word-break:keep-all}
   .facts{padding:2px 16px;margin-top:36px}.facts dt{width:56px;font-size:13px}.facts dd{font-size:15px}
   .sticker{width:92px;height:92px;bottom:-20px}.sticker .s1{font-size:9px}.sticker .s2{font-size:9.5px}.sticker .s3{font-size:13.5px}
   .hero-cta .btn{flex:1 1 100%}
@@ -404,7 +405,7 @@ section{padding:80px 0}
       <div class="intro">
         <p class="eyebrow">한국산업인력공단 인천지사와 함께하는 AI 실무 교육</p>
         <h1>업무에 바로 쓰는<br><em>Claude Cowork</em><br>입문 교육</h1>
-        <p class="desc">PC 폴더 속 자료를 Claude에게 맡기고 <br><b>엑셀·워드·PPT 파일로 받는 방법</b>을 배웁니다.</p>
+        <p class="desc">PC 폴더 속 자료를 Claude에게 맡기고 <br><b>엑셀·워드·PPT<wbr> 파일로 받는 방법</b>을 배웁니다.</p>
         <div class="hero-cta">
           <a class="btn" href="#apply" data-apply>교육 신청하기</a>
           <a class="btn line" href="#curriculum">커리큘럼 보기</a>
@@ -417,7 +418,7 @@ section{padding:80px 0}
       <div><dt>장소</dt><dd>인천기업경영지원센터 <small>미추홀타워 본관 3층 다목적실</small></dd></div>
       <div><dt>대상</dt><dd>우선지원대상기업 재직자</dd></div>
       <div><dt>레벨</dt><dd>입문 <small>AI를 처음 쓰는 분도 참여 가능</small></dd></div>
-      <div><dt>모집 인원</dt><dd class="tbd">추후 공지</dd></div>
+      <div><dt>모집 인원</dt><dd>40명 <small>기업당 최대 2인 · 12월 17일 17:00 마감</small></dd></div>
     </dl>
   </div>
 </section>
@@ -643,8 +644,9 @@ section{padding:80px 0}
         <div><dt>교육 시간</dt><dd>13:30 ~ 17:30 (4시간)</dd></div>
         <div><dt>장소</dt><dd>인천기업경영지원센터 다목적실<small>인천시 연수구 갯벌로 12 미추홀타워 본관 3층</small><a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EA%B0%AF%EB%B2%8C%EB%A1%9C%2012" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></dd></div>
         <div><dt>대상</dt><dd>우선지원대상기업 재직자</dd></div>
-        <div><dt>모집 인원</dt><dd class="tbd">추후 공지</dd></div>
-        <div><dt>신청 방법</dt><dd>전화 또는 온라인 접수<small>전화 031-820-8612 · 온라인 신청서(구글폼)</small><a href="#apply">온라인 신청하기 →</a></dd></div>
+        <div><dt>모집 인원</dt><dd>40명<small>한 기업당 최대 2인까지 신청 가능</small></dd></div>
+        <div><dt>모집 기간</dt><dd>12월 17일(목) 17:00까지</dd></div>
+        <div><dt>신청 방법</dt><dd>전화 또는 온라인 접수<small>전화 032-820-8612 · 온라인 신청서(구글폼)</small><a href="#apply">온라인 신청하기 →</a></dd></div>
       </dl>
       <div class="notice">
         <p class="k">준비물</p>
@@ -656,7 +658,7 @@ section{padding:80px 0}
           <li><b>Mac</b> macOS 14(Sonoma) 이상</li>
           <li>회사 노트북은 프로그램 설치(관리자 권한)가 가능한지 미리 확인해 주세요</li>
         </ul>
-        <div class="tel"><small>교육 접수 문의</small><a href="tel:031-820-8612">031-820-8612</a></div>
+        <div class="tel"><small>교육 접수 문의</small><a href="tel:032-820-8612">032-820-8612</a></div>
       </div>
     </div>
   </div>
@@ -672,7 +674,7 @@ section{padding:80px 0}
         <div class="ap-l">
           <b>업무에 바로 쓰는 Claude Cowork 입문 교육</b>
           <p>2026년 12월 22일(화) 13:30 ~ 17:30 · 인천기업경영지원센터 다목적실</p>
-          <p class="ask">전화 접수·문의 <a href="tel:031-820-8612">031-820-8612</a></p>
+          <p class="ask">전화 접수·문의 <a href="tel:032-820-8612">032-820-8612</a></p>
         </div>
         <div class="ap-r">
           <a class="btn apply-go" href="#apply" data-apply>교육 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -683,7 +685,7 @@ section{padding:80px 0}
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <b>온라인 신청 폼을 준비하고 있습니다</b>
         <p>곧 이 자리에서 바로 신청하실 수 있습니다.<br>먼저 문의하실 내용은 아래 번호로 연락해 주세요.</p>
-        <a class="tel" href="tel:031-820-8612">031-820-8612</a>
+        <a class="tel" href="tel:032-820-8612">032-820-8612</a>
       </div>
     </div>
   </div>
@@ -708,6 +710,14 @@ section{padding:80px 0}
     <a class="btn yel" href="#apply" data-apply>교육 신청하기</a>
   </div>
 </div>
+<script>
+(function(){
+  var bar=document.querySelector('.bar');if(!bar||!('IntersectionObserver' in window))return;
+  var vis=new Set();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});bar.classList.toggle('off',vis.size>0)});
+  ['.hero-cta','#apply'].forEach(function(q){var el=document.querySelector(q);if(el)io.observe(el)});
+})();
+</script>
 
 <script>
 /* Cowork 화면 예시: 요청 입력 → 단계 진행 → 결과 파일 생성, 반복 */
