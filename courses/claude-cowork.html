@@ -116,6 +116,10 @@ section{padding:80px 0}
 .notice h3{margin-top:10px;font-size:22px;line-height:1.4}
 .notice .badge{font-size:20px;padding:4px 14px;margin-top:14px;align-self:flex-start}
 .notice p{margin-top:12px;font-size:14.5px;color:#C9D4F5}
+.notice .req{margin-top:14px;padding:14px 16px;list-style:none;border-radius:12px;background:rgba(255,255,255,.07);display:grid;gap:7px}
+.notice .req li{position:relative;padding-left:14px;font-size:14px;line-height:1.55;color:#DCE4FA}
+.notice .req li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#9FD4FF}
+.notice .req b{color:#fff;margin-right:4px}
 .notice .tel{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
 .notice .tel small{display:block;font-size:13px;color:#9FD4FF;font-weight:600}
 .notice .tel a{font-size:26px;font-weight:800;letter-spacing:.01em}
@@ -194,6 +198,182 @@ section{padding:80px 0}
 @media (max-width:680px){.sticker{display:none}}
 @media (max-width:340px){.bar .t small{display:none}}
 @media (max-height:500px) and (orientation:landscape){.bar .wrap{height:54px}.bar .btn{min-height:40px}body{padding-bottom:64px}}
+
+/* ===== Claude Cowork란? ===== */
+.about-grid{margin-top:40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.vs{display:grid;gap:14px}
+.vs .c{border-radius:16px;padding:20px 22px;border:1px solid var(--line);background:#fff}
+.vs .c.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.vs .c h3{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--navy)}
+.vs .c.on h3{color:#fff}
+.vs .c h3 i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--blue)}
+.vs .c.on h3 i{background:var(--yellow);color:var(--navy)}
+.vs ul{margin-top:10px;padding:0;list-style:none;display:grid;gap:6px}
+.vs li{position:relative;padding-left:16px;font-size:15px;color:var(--text)}
+.vs .c.on li{color:#DCE4FF}
+.vs li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--mute)}
+.vs .c.on li:before{background:var(--yellow)}
+
+/* 화면 예시(움직이는 데모) */
+.demo{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #D9DFEE;box-shadow:0 30px 60px -32px rgba(21,44,115,.45);font-size:13px}
+.demo .bar1{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#F4F5F8;border-bottom:1px solid #E6E8EF}
+.demo .bar1 i{width:10px;height:10px;border-radius:50%;background:#E2E4EA}
+.demo .bar1 i:nth-child(1){background:#FF5F57}.demo .bar1 i:nth-child(2){background:#FEBC2E}.demo .bar1 i:nth-child(3){background:#28C840}
+.demo .bar1 b{margin-left:10px;font-size:12.5px;color:#555;font-weight:600}
+.demo .bar1 em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--sub);background:#fff;border:1px solid #E1E4EC;padding:1px 8px;border-radius:999px}
+.demo .body2{display:grid;grid-template-columns:190px 1fr;min-height:380px}
+.demo .side2{background:#FAFAF8;border-right:1px solid #EEE;padding:14px 12px}
+.demo .side2 .lab{font-size:11px;font-weight:700;color:#8A8F9C;letter-spacing:.02em}
+.demo .side2 .fold{margin-top:6px;display:flex;align-items:center;gap:6px;font-weight:700;color:#333}
+.demo .files{margin-top:8px;padding:0;list-style:none;display:grid;gap:3px}
+.demo .files li{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;font-size:12px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .files li:before{content:"";flex:none;width:11px;height:13px;border-radius:2px;background:#1D8A4E}
+.demo .files li.new{background:#FFF4D6;color:#111;font-weight:700;opacity:0;transform:translateY(-4px);transition:opacity .4s,transform .4s}
+.demo .files li.new.show{opacity:1;transform:none}
+.demo .main2{display:flex;flex-direction:column;padding:16px 18px;gap:12px}
+.demo .me{align-self:flex-end;max-width:92%;background:#F1EFE8;border-radius:14px 14px 4px 14px;padding:10px 13px;color:#222;line-height:1.55;min-height:20px}
+.demo .me .cur{display:inline-block;width:2px;height:14px;background:#333;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.demo .ai{display:flex;gap:10px;align-items:flex-start}
+.demo .ai .av{flex:none;width:26px;height:26px;border-radius:8px;background:#D97757;display:grid;place-items:center}
+.demo .ai .av svg{width:16px;height:16px;color:#fff}
+.demo .steps2{padding:0;margin:0;list-style:none;display:grid;gap:6px;flex:1}
+.demo .steps2 li{display:flex;align-items:center;gap:8px;color:#333;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.demo .steps2 li.show{opacity:1;transform:none}
+.demo .steps2 li .ck{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #C9CED9;position:relative}
+.demo .steps2 li.done .ck{border-color:#1D8A4E;background:#1D8A4E}
+.demo .steps2 li.done .ck:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.demo .steps2 li.run .ck{border-top-color:#D97757;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.demo .out{margin-top:4px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #CDE9D7;background:#F2FBF5;border-radius:10px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.demo .out.show{opacity:1;transform:none}
+.demo .out .ic2{flex:none;width:30px;height:36px;border-radius:4px;background:#1D8A4E;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.demo .out b{display:block;font-size:13px;color:#111}
+.demo .out small{font-size:11.5px;color:#4B7A5C}
+.demo-cap{margin-top:10px;font-size:13px;color:var(--sub);text-align:right}
+
+/* ===== 커리큘럼 (교시별 상세) ===== */
+.mods{margin-top:40px;display:grid;gap:16px;padding:0;list-style:none}
+.mod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.mod .hd2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mod .no2{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:30px;padding:0 10px;border-radius:999px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:800}
+.mod h3{font-size:21px;letter-spacing:-.03em;color:var(--navy)}
+.mod .goal{margin-top:10px;font-size:15.5px;color:var(--text)}
+.mod .goal b{color:var(--blue)}
+.mod ul{margin-top:14px;padding:0;list-style:none;display:grid;gap:7px}
+.mod li{position:relative;padding-left:22px;font-size:15px;color:var(--ink)}
+.mod li:before{content:"";position:absolute;left:0;top:.28em;width:15px;height:15px;border-radius:4px;background:var(--tint)}
+.mod li:after{content:"";position:absolute;left:5px;top:.42em;width:4px;height:7px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mod .ask2{align-self:center;background:var(--bg2);border-radius:14px;padding:18px 20px}
+.mod .ask2 .t{font-size:12.5px;font-weight:700;color:var(--blue)}
+.mod .ask2 q{display:block;margin-top:8px;quotes:none;font-size:15px;line-height:1.65;color:var(--navy);font-weight:600}
+.mod .ask2 .can{margin-top:12px;padding-top:12px;border-top:1px dashed #C9D2EA;font-size:13.5px;color:var(--sub)}
+.mod .ask2 .can b{color:var(--navy)}
+.cur-note{margin-top:14px;font-size:13.5px;color:var(--sub)}
+
+/* ===== 결과 파일 예시 ===== */
+.outs{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ofile{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ofile .pv{height:190px;background:#EEF1F7;padding:16px 16px 0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ofile .pg{width:100%;height:100%;background:#fff;border-radius:6px 6px 0 0;box-shadow:0 -2px 14px rgba(21,44,115,.12);padding:12px 12px 0;font-size:9.5px;color:#333;overflow:hidden}
+.ofile .meta2{padding:14px 16px 16px}
+.ofile .fn{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--navy);word-break:break-all}
+.ofile .fn i{flex:none;width:14px;height:17px;border-radius:3px}
+.ofile .fn i.w{background:#2B5CD6}.ofile .fn i.x{background:#1D8A4E}
+.ofile .meta2 p{margin-top:6px;font-size:13.5px;color:var(--text)}
+.ofile .meta2 .lv{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--blue);background:var(--tint);padding:2px 8px;border-radius:5px}
+/* 미니 문서 */
+.pg .h{font-size:11.5px;font-weight:800;color:#111;text-align:center}
+.pg .sub{margin-top:2px;text-align:center;color:#888;font-size:8.5px}
+.pg table{width:100%;margin-top:8px;border-collapse:collapse}
+.pg td,.pg th{border:1px solid #D5D9E2;padding:3px 4px;text-align:left;font-weight:500}
+.pg th{background:#F1F3F8;font-weight:700}
+.pg .xl{font-size:9px}
+.pg .xl th{background:#E7F4EC;color:#16673A;text-align:center}
+.pg .xl td{text-align:right}
+.pg .xl td:first-child{text-align:left}
+.pg .xl tr.sum td{background:#FFF6D9;font-weight:800}
+.pg .tabs{display:flex;gap:2px;margin-top:6px}
+.pg .tabs span{font-size:8px;padding:2px 6px;background:#F1F3F8;border-radius:3px 3px 0 0;color:#666}
+.pg .tabs span.on{background:#1D8A4E;color:#fff}
+.pg .chart{display:flex;align-items:flex-end;gap:7px;height:78px;margin-top:8px;padding:0 4px;border-bottom:1px solid #CCC}
+.pg .chart div{flex:1;background:#7EA6F5;border-radius:2px 2px 0 0;position:relative}
+.pg .chart div.hi{background:#E5533D}
+.pg .chart div span{position:absolute;left:0;right:0;top:-12px;text-align:center;font-size:8px;color:#555}
+.pg .lbl{display:flex;gap:7px;padding:2px 4px 0}
+.pg .lbl span{flex:1;text-align:center;font-size:8px;color:#666}
+.pg .hyp{margin-top:8px;font-size:8.5px;color:#444;line-height:1.5}
+.pg .hyp b{color:#E5533D}
+.pg .langs{display:grid;gap:5px;margin-top:6px}
+.pg .langs div{display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid #E1E5EE;border-radius:5px}
+.pg .langs i{flex:none;width:10px;height:12px;border-radius:2px;background:#2B5CD6}
+.pg .langs b{font-size:9px;color:#111}
+.pg .langs span{margin-left:auto;font-size:8.5px;color:#777}
+.pg .ln{height:5px;border-radius:2px;background:#E7EAF1;margin-top:5px}
+
+/* ===== 교육 현장 ===== */
+.photos{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.photos img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.photo-cap{margin-top:10px;font-size:13px;color:var(--sub)}
+
+@media (max-width:1024px){
+  .about-grid{grid-template-columns:1fr;gap:28px}
+  .demo{max-width:680px}
+  .outs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .mod{grid-template-columns:1fr;gap:16px;padding:22px 22px}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .demo .body2{grid-template-columns:1fr;min-height:0}
+  .demo .side2{border-right:0;border-bottom:1px solid #EEE;padding:10px 12px}
+  .demo .files{grid-template-columns:1fr 1fr;gap:2px 8px}
+  .demo .files li:nth-child(n+5):not(.new){display:none}
+  .demo .main2{min-height:230px}
+  .vs .c{padding:16px 18px}
+  .outs{grid-template-columns:1fr}
+  .ofile .pv{height:170px}
+}
+@media (max-width:400px){
+  .mod{padding:18px 16px}.mod h3{font-size:19px}.mod li{font-size:14.5px}
+  .mod .ask2{padding:14px 14px}.mod .ask2 q{font-size:14.5px}
+  .demo{font-size:12px}.demo .main2{padding:12px}
+  .demo .bar1 em{display:none}
+}
+@media (prefers-reduced-motion:reduce){.demo .me .cur{animation:none}}
+.ofile .fn i.p{background:#D2522C}
+.pg.ppt{background:#F4F5F8;padding:10px}
+.pg.ppt .sl{background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(21,44,115,.12);padding:10px 12px;aspect-ratio:16/9}
+.pg.ppt .st{font-size:11px;font-weight:800;color:#152C73;border-left:3px solid #D2522C;padding-left:6px}
+.pg.ppt .sb{display:flex;gap:6px;margin-top:8px}
+.pg.ppt .kp{flex:1;background:#EEF1FF;border-radius:4px;padding:5px 6px}
+.pg.ppt .kp b{display:block;font-size:12px;color:#0A2EF5}
+.pg.ppt .kp span{font-size:8px;color:#555}
+.pg.ppt .thumbs{display:flex;gap:5px;margin-top:8px}
+.pg.ppt .thumbs i{flex:1;height:18px;border-radius:2px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pg.ppt .thumbs i.on{outline:2px solid #D2522C}
+/* 신청 칸: 가로 띠 */
+#apply{padding:64px 0}
+.apply-wrap{margin-top:24px}
+.form-wait.ready{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 32px;text-align:left}
+.form-wait.ready[hidden]{display:none}
+.form-wait.ready b{font-size:19px}
+.form-wait.ready p{margin-top:6px;font-size:15px}
+.form-wait.ready .ask{margin-top:10px;padding-top:0;border-top:0;font-size:14.5px}
+.form-wait.ready .ap-r{flex:none;text-align:center}
+.form-wait.ready .apply-go{margin-top:0;min-width:240px;min-height:56px}
+.form-wait.ready .note{margin-top:8px;font-size:13px}
+@media (max-width:760px){
+  .form-wait.ready{flex-direction:column;align-items:stretch;gap:18px;padding:22px 20px}
+  .form-wait.ready .apply-go{width:100%;min-width:0}
+}
+@media (max-width:400px){#apply{padding:48px 0}.form-wait.ready{padding:18px 16px}.form-wait.ready b{font-size:17px}.form-wait.ready p{font-size:14px}}
+.ben .bc{display:grid;grid-template-columns:60px 1fr;column-gap:18px;align-content:start}
+.ben .bc .bi{grid-row:1 / span 3;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(21,44,115,.35)}
+.ben .bc .bi img{width:34px;height:34px}
+.ben .bc .bi.cert img{width:40px;height:40px}
+@media (max-width:400px){.ben .bc{grid-template-columns:48px 1fr;column-gap:14px}.ben .bc .bi{width:48px;height:48px}.ben .bc .bi img{width:27px;height:27px}.ben .bc .bi.cert img{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -206,9 +386,9 @@ section{padding:80px 0}
     </a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="../index.html">전체 교육</a>
+      <a href="#about">과정 소개</a>
       <a href="#curriculum">커리큘럼</a>
       <a href="#info">교육 안내</a>
-      <a class="cta" href="#apply" data-apply>교육 신청</a>
     </nav>
   </div>
 </header>
@@ -242,6 +422,65 @@ section{padding:80px 0}
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap">
+    <p class="kick">과정 소개</p>
+    <h2 class="h2">Claude Cowork는 폴더를 맡기면<br><em>결과 파일까지 만들어 줍니다</em></h2>
+    <p class="lead2">Cowork는 Claude 데스크톱 앱의 기능입니다. 내 PC의 작업 폴더를 지정하고 할 일을 적으면, Claude가 폴더 속 파일을 읽고 정리해서 엑셀·워드·PPT 파일로 저장해 둡니다.</p>
+    <div class="about-grid">
+      <div class="vs">
+        <div class="c">
+          <h3>Claude 채팅 <i>답을 받는 도구</i></h3>
+          <ul>
+            <li>파일을 하나씩 올려서 질문합니다</li>
+            <li>답을 화면에서 읽고 복사합니다</li>
+            <li>문서로 만드는 일은 다시 내 몫입니다</li>
+          </ul>
+        </div>
+        <div class="c on">
+          <h3>Claude Cowork <i>이번 교육에서 배워요</i></h3>
+          <ul>
+            <li>폴더를 통째로 맡깁니다</li>
+            <li>여러 파일을 읽고 합치고 계산합니다</li>
+            <li>엑셀·워드·PPT 파일로 저장까지 끝냅니다</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="demo" id="demo" aria-label="Claude Cowork 작업 화면 예시: 생산실적 엑셀 10개를 하나로 합치는 과정">
+          <div class="bar1"><i></i><i></i><i></i><b>Claude · Cowork</b><em>화면 예시</em></div>
+          <div class="body2">
+            <div class="side2">
+              <p class="lab">작업 폴더</p>
+              <p class="fold">📁 생산실적</p>
+              <ul class="files">
+                <li>A라인_0601.xlsx</li><li>A라인_0602.xlsx</li><li>B라인_0601.xlsx</li><li>B라인_0602.xlsx</li>
+                <li>C라인_0601.xlsx</li><li>C라인_0602.xlsx</li><li>… 외 4개</li>
+                <li class="new">6월_생산실적_통합.xlsx</li>
+              </ul>
+            </div>
+            <div class="main2">
+              <p class="me"><span class="typed"></span><span class="cur"></span></p>
+              <div class="ai">
+                <span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 7l-4.6 4.6L20 17l-6.4-1.4L12 22l-1.6-6.4L4 17l4.6-5.4L4 7l6.4 1.4z"/></svg></span>
+                <ul class="steps2">
+                  <li><span class="ck"></span>폴더의 엑셀 파일 10개 읽기</li>
+                  <li><span class="ck"></span>라인·날짜·생산수량 열 맞추기</li>
+                  <li><span class="ck"></span>한 시트로 합치기</li>
+                  <li><span class="ck"></span>라인별 월간 합계 시트 만들기</li>
+                </ul>
+              </div>
+              <div class="out"><span class="ic2">XLSX</span><span><b>6월_생산실적_통합.xlsx</b><small>작업 폴더에 저장했습니다 · 시트 2개</small></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-cap">Cowork 작업 화면 예시입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="alt">
   <div class="wrap">
     <p class="kick">수강 대상</p>
@@ -258,23 +497,138 @@ section{padding:80px 0}
   <div class="wrap">
     <p class="kick">커리큘럼</p>
     <h2 class="h2"><em>4시간</em> 동안 이렇게 배웁니다</h2>
-    <p class="lead2">Claude에게 일을 맡기는 방법부터 업무 도구 연결까지 실습하며 익힙니다.</p>
-    <ol class="cur">
-      <li><p class="no"><b>1</b><span>교시</span></p><h3>Cowork 시작하기</h3><span class="o">업무를 정확하게 요청하기</span><p>작업 폴더 지정, 업무 요청 요령, 보안 수칙</p></li>
-      <li><p class="no"><b>2</b><span>교시</span></p><h3>문서 업무 맡기기</h3><span class="o">반복 문서를 빠르게 작성하기</span><p>보고서·회의록·업무 메일·외국어 안내문 작성</p></li>
-      <li><p class="no"><b>3</b><span>교시</span></p><h3>엑셀·자료 정리</h3><span class="o">자료 정리·분석 맡기기</span><p>여러 엑셀 파일 합치기, 데이터 그래프, 긴 문서 요약</p></li>
-      <li><p class="no"><b>4</b><span>교시</span></p><h3>커넥터·MCP 연결</h3><span class="o">필요한 도구 연결하기</span><p>내가 사용하는 업무 도구에 Claude 연결해 활용하기</p></li>
+    <p class="lead2">강사 시연을 보고 직접 따라 하며 익힙니다.</p>
+    <ol class="mods">
+      <li class="mod">
+        <div>
+          <div class="hd2"><span class="no2">1교시</span><h3>Cowork 시작하기</h3></div>
+          <p class="goal">작업 폴더를 지정하고, <b>업무를 정확하게 맡기는 방법</b>을 익힙니다.</p>
+          <ul>
+            <li>Cowork 화면 둘러보기와 작업 폴더 지정</li>
+            <li>원하는 결과가 나오도록 요청하는 법</li>
+            <li>안전하게 쓰기 위한 보안 수칙</li>
+          </ul>
+        </div>
+        <div class="ask2">
+          <p class="t">이런 식으로 요청합니다</p>
+          <q>“이 폴더의 자료를 정리해서 보고서 형식의 워드 파일로 만들어줘.”</q>
+          <p class="can">교육 후 <b>업무를 정확하게 요청할 수 있습니다</b></p>
+        </div>
+      </li>
+      <li class="mod">
+        <div>
+          <div class="hd2"><span class="no2">2교시</span><h3>문서 업무 맡기기</h3></div>
+          <p class="goal">반복해서 쓰는 문서를 <b>Claude에게 맡겨 빠르게</b> 만듭니다.</p>
+          <ul>
+            <li>보고서·회의록 작성</li>
+            <li>업무 메일 초안 작성과 다듬기</li>
+            <li>PPT 발표 자료 만들기</li>
+          </ul>
+        </div>
+        <div class="ask2">
+          <p class="t">이런 식으로 요청합니다</p>
+          <q>“이 메모를 읽고 회의록으로 정리해줘. 할 일은 따로 표로 만들어줘.”</q>
+          <p class="can">교육 후 <b>반복 문서 작업을 빠르게 끝낼 수 있습니다</b></p>
+        </div>
+      </li>
+      <li class="mod">
+        <div>
+          <div class="hd2"><span class="no2">3교시</span><h3>엑셀·자료 정리</h3></div>
+          <p class="goal">흩어진 자료를 모아 <b>정리하고 분석</b>하는 일을 맡깁니다.</p>
+          <ul>
+            <li>여러 엑셀 파일 합치기</li>
+            <li>데이터 정리와 그래프 만들기</li>
+            <li>긴 문서 요약하기</li>
+          </ul>
+        </div>
+        <div class="ask2">
+          <p class="t">이런 식으로 요청합니다</p>
+          <q>“폴더의 엑셀 파일을 하나로 합치고, 요약 시트와 그래프를 넣어줘.”</q>
+          <p class="can">교육 후 <b>자료 정리와 분석을 맡길 수 있습니다</b></p>
+        </div>
+      </li>
+      <li class="mod">
+        <div>
+          <div class="hd2"><span class="no2">4교시</span><h3>커넥터·MCP 연결</h3></div>
+          <p class="goal">내가 쓰는 업무 도구에 Claude를 연결해 <b>PC 밖의 자료까지</b> 함께 씁니다.</p>
+          <ul>
+            <li>커넥터와 MCP가 무엇인지 이해하기</li>
+            <li>내가 사용하는 업무 도구에 Claude 연결하기</li>
+            <li>연결한 도구와 PC 파일을 함께 활용하기</li>
+          </ul>
+        </div>
+        <div class="ask2">
+          <p class="t">이런 식으로 요청합니다</p>
+          <q>“연결한 도구에서 이번 주 자료를 찾아서 한 문서로 정리해줘.”</q>
+          <p class="can">교육 후 <b>필요한 도구를 직접 연결해 쓸 수 있습니다</b></p>
+        </div>
+      </li>
     </ol>
   </div>
 </section>
+
+<section class="alt" id="outputs">
+  <div class="wrap">
+    <p class="kick">결과물 예시</p>
+    <h2 class="h2">교육이 끝나면 바로 내 업무에 써 볼 수 있습니다</h2>
+    <p class="lead2">Claude Cowork로 만들 수 있는 결과 파일의 예시입니다. 배운 방법으로 내 업무 자료를 맡기면 됩니다.</p>
+    <div class="outs">
+      <div class="ofile">
+        <div class="pv"><div class="pg">
+          <p class="h">일일 작업보고서</p><p class="sub">2026.12.22 · 생산2팀</p>
+          <table><tr><th>구분</th><th>내용</th></tr><tr><td>생산</td><td>B라인 1,240개 (목표 대비 103%)</td></tr><tr><td>설비</td><td>3호기 알람 E-12, 10분 정지 후 조치</td></tr><tr><td>품질</td><td>외관 불량 6건, 재작업 완료</td></tr><tr><td>내일</td><td>금형 교체, 신입 안전교육</td></tr></table>
+        </div></div>
+        <div class="meta2"><p class="fn"><i class="w"></i>작업일보_1222.docx</p><p>작업 메모 한 장을 보고서 양식의 워드 파일로</p></div>
+      </div>
+      <div class="ofile">
+        <div class="pv"><div class="pg">
+          <table class="xl"><tr><th>라인</th><th>생산수량</th><th>목표</th><th>달성률</th></tr><tr><td>A라인</td><td>24,310</td><td>24,000</td><td>101%</td></tr><tr><td>B라인</td><td>22,870</td><td>23,000</td><td>99%</td></tr><tr><td>C라인</td><td>19,450</td><td>20,000</td><td>97%</td></tr><tr class="sum"><td>합계</td><td>66,630</td><td>67,000</td><td>99%</td></tr></table>
+          <div class="tabs"><span>통합</span><span class="on">월간 합계</span></div>
+        </div></div>
+        <div class="meta2"><p class="fn"><i class="x"></i>6월_생산실적_통합.xlsx</p><p>흩어진 엑셀 10개를 한 파일과 합계 시트로</p></div>
+      </div>
+      <div class="ofile">
+        <div class="pv"><div class="pg">
+          <p class="h">라인별 불량률</p>
+          <div class="chart"><div style="height:38%"><span>1.2%</span></div><div class="hi" style="height:92%"><span>3.1%</span></div><div style="height:52%"><span>1.7%</span></div><div style="height:30%"><span>0.9%</span></div></div>
+          <div class="lbl"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+          <p class="hyp"><b>원인 가설</b> ① 금형 마모 ② 야간 조 숙련도 ③ 원자재 로트</p>
+        </div></div>
+        <div class="meta2"><p class="fn"><i class="x"></i>불량분석_6월.xlsx</p><p>불량률 계산, 그래프, 원인 가설까지 한 번에</p></div>
+      </div>
+      <div class="ofile">
+        <div class="pv"><div class="pg ppt">
+          <div class="sl"><p class="st">12월 2주차 업무 보고</p><div class="sb"><div class="kp"><b>98%</b><span>목표 달성</span></div><div class="kp"><b>3건</b><span>주요 이슈</span></div></div><div class="ln" style="width:80%"></div><div class="ln" style="width:62%"></div></div>
+          <div class="thumbs"><i class="on"></i><i></i><i></i><i></i></div>
+        </div></div>
+        <div class="meta2"><p class="fn"><i class="p"></i>주간보고_발표.pptx</p><p>정리한 자료를 발표용 슬라이드로</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scene">
+  <div class="wrap">
+    <p class="kick">교육 현장</p>
+    <h2 class="h2">AX 전문 기업 헬로월드랩스와 함께합니다</h2>
+    <div class="photos">
+      <img src="../assets/img/class-1.webp" alt="강의장에서 노트북으로 실습하는 참여자들" width="600" height="400" loading="lazy">
+      <img src="../assets/img/class-2.webp" alt="강사가 참여자 자리에서 실습을 돕는 모습" width="600" height="400" loading="lazy">
+      <img src="../assets/img/class-3.webp" alt="모니터 앞에서 함께 실습하는 강사와 참여자" width="600" height="400" loading="lazy">
+      <img src="../assets/img/class-4.webp" alt="노트북을 함께 보며 결과물을 검토하는 참여자들" width="600" height="400" loading="lazy">
+    </div>
+    <p class="photo-cap">헬로월드랩스 기업 교육 현장</p>
+  </div>
+</section>
+
 
 <section class="alt">
   <div class="wrap">
     <p class="kick">수강 혜택</p>
     <h2 class="h2">수강생 모두에게 드립니다</h2>
     <div class="ben">
-      <div class="bc hl"><p class="k">01</p><h3>Claude 유료 계정<br>1개월 제공</h3><p>교육이 끝난 뒤에도 한 달 동안 내 업무에 계속 써 볼 수 있습니다.</p></div>
-      <div class="bc"><p class="k">02</p><h3>교육 수료증 발급</h3><p>교육을 마친 분께 수료증을 발급합니다.</p></div>
+      <div class="bc hl"><span class="bi"><img src="../assets/img/claude-symbol.png" alt="Claude" width="120" height="120"></span><p class="k">01</p><h3>Claude 유료 계정 1개월 제공</h3><p>교육이 끝난 뒤에도 한 달 동안 내 업무에 계속 써 볼 수 있습니다.</p></div>
+      <div class="bc"><span class="bi cert"><img src="../assets/img/cert.webp" alt="수료증" width="120" height="120"></span><p class="k">02</p><h3>교육 수료증 발급</h3><p>교육을 마친 분께 수료증을 발급합니다.</p></div>
     </div>
   </div>
 </section>
@@ -297,6 +651,11 @@ section{padding:80px 0}
         <h3>교육 당일 챙겨 오세요</h3>
         <span class="badge">개인 노트북 지참</span>
         <p>실습 위주 수업이라 노트북이 꼭 있어야 합니다.</p>
+        <ul class="req">
+          <li><b>Windows</b> 10(버전 2004 이상) 또는 Windows 11, 64비트</li>
+          <li><b>Mac</b> macOS 14(Sonoma) 이상</li>
+          <li>회사 노트북은 프로그램 설치(관리자 권한)가 가능한지 미리 확인해 주세요</li>
+        </ul>
         <div class="tel"><small>교육 접수 문의</small><a href="tel:031-820-8612">031-820-8612</a></div>
       </div>
     </div>
@@ -310,12 +669,15 @@ section{padding:80px 0}
     <p class="lead2">온라인 신청은 아래 버튼을 눌러 신청서를 작성하시면 됩니다.</p>
     <div class="apply-wrap" id="form-slot">
       <div class="form-wait ready" hidden>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
-        <b>업무에 바로 쓰는 Claude Cowork 입문 교육</b>
-        <p>2026년 12월 22일(화) 13:30 ~ 17:30 · 인천기업경영지원센터 다목적실</p>
-        <a class="btn apply-go" href="#apply" data-apply>교육 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="note">교육 신청페이지로 이동합니다.</p>
-        <p class="ask">전화 접수·문의 <a href="tel:031-820-8612">031-820-8612</a></p>
+        <div class="ap-l">
+          <b>업무에 바로 쓰는 Claude Cowork 입문 교육</b>
+          <p>2026년 12월 22일(화) 13:30 ~ 17:30 · 인천기업경영지원센터 다목적실</p>
+          <p class="ask">전화 접수·문의 <a href="tel:031-820-8612">031-820-8612</a></p>
+        </div>
+        <div class="ap-r">
+          <a class="btn apply-go" href="#apply" data-apply>교육 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="note">교육 신청페이지로 이동합니다.</p>
+        </div>
       </div>
       <div class="form-wait pending">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -346,5 +708,34 @@ section{padding:80px 0}
     <a class="btn yel" href="#apply" data-apply>교육 신청하기</a>
   </div>
 </div>
+
+<script>
+/* Cowork 화면 예시: 요청 입력 → 단계 진행 → 결과 파일 생성, 반복 */
+(function(){
+  var root=document.getElementById('demo'); if(!root) return;
+  var TEXT="‘생산실적’ 폴더의 엑셀 파일을 모두 합쳐서 ‘6월_생산실적_통합.xlsx’로 만들어줘. 라인별 월간 합계 시트도 넣어줘.";
+  var typed=root.querySelector('.typed'), steps=[].slice.call(root.querySelectorAll('.steps2 li')),
+      out=root.querySelector('.out'), nf=root.querySelector('.files li.new'), cur=root.querySelector('.cur');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function finalState(){typed.textContent=TEXT;cur.style.display='none';steps.forEach(function(s){s.className='show done'});out.classList.add('show');nf.classList.add('show');}
+  if(reduce){finalState();return;}
+  var timers=[];function at(ms,fn){timers.push(setTimeout(fn,ms));}
+  function run(){
+    timers.forEach(clearTimeout);timers=[];
+    typed.textContent='';cur.style.display='';steps.forEach(function(s){s.className=''});out.classList.remove('show');nf.classList.remove('show');
+    var t=400;
+    for(var i=1;i<=TEXT.length;i++){(function(n){at(t+n*45,function(){typed.textContent=TEXT.slice(0,n)})})(i);}
+    t+=TEXT.length*45+500; at(t,function(){cur.style.display='none'});
+    steps.forEach(function(s,i){at(t+i*1100,function(){s.className='show run'});at(t+i*1100+900,function(){s.className='show done'});});
+    t+=steps.length*1100+200;
+    at(t,function(){out.classList.add('show');nf.classList.add('show')});
+    at(t+4500,run);
+  }
+  var started=false;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;run();}})},{threshold:.3}).observe(root);
+  } else run();
+})();
+</script>
 </body>
 </html>
